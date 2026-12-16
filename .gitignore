@@ -1,0 +1,19 @@
+.venv/
+.fem-env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+ModelSystems/figures/
+ModelSystems/*/data/
+ModelSystems/*/figures/
+CoupledLemonSlice/data/
+CoupledLemonSlice/figures/
+AlanineDipeptide/data/
+AlanineDipeptide/figures/
+
+# Paper drafts and compiled documents (kept out of the code repository)
+*.tex
+*.pdf
+
+# Editor annotation folders
+.out-of-code-insights/

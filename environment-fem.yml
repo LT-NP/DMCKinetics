@@ -1,0 +1,20 @@
+# Versions from the working fenicsx environment used for the saved snapshots.
+# Native libraries are resolved by micromamba; this is not an exact lockfile.
+name: paper-code-fem
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12.13
+  - fenics-dolfinx=0.10.0
+  - fenics-basix=0.10.0
+  - fenics-ffcx=0.10.1
+  - fenics-ufl=2025.2.1
+  - python-gmsh=4.15.2
+  - mpi4py=4.1.2
+  - mpi=1.0.1=mpich
+  - numpy=2.4.6
+  - scipy=1.17.1
+  - matplotlib-base=3.10.9
+  - scikit-learn=1.9.0
+  - tqdm=4.68.2

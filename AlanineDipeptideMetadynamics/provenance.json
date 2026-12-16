@@ -1,0 +1,195 @@
+{
+  "source_root": "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide",
+  "files": {
+    "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide/metadynamics/loading.py": {
+      "sha256": "935e4ac1a416ebc25fa52b7b77a9172d62a748c6defa015c8a41d13f86d3d276",
+      "size": 8601,
+      "mtime_ns": 1785790072024521529
+    },
+    "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide/metadynamics/energy.py": {
+      "sha256": "b7d9745ad4aef2b82e50def10533ec23a31adfd1e258be31ec8ba83d5b2bfdbe",
+      "size": 6483,
+      "mtime_ns": 1785790121981053835
+    },
+    "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide/metadynamics/projection.py": {
+      "sha256": "8e7af4a48401147d2abe14b97258e1cb1d6a49b62e30fe1116a8057731804d46",
+      "size": 6691,
+      "mtime_ns": 1785790181969730959
+    },
+    "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide/metadynamics/quantum.py": {
+      "sha256": "83b97adc7b3c8c80d3d378cb8dc699201f3f7cefc4c68ce62c8b369dd2b27733",
+      "size": 2209,
+      "mtime_ns": 1785790244230472853
+    },
+    "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide/diffusion/fourier.py": {
+      "sha256": "22df7da14b9ed765043a8e64386e53306a6660c7f95505f387d0e1c005e00a9d",
+      "size": 7374,
+      "mtime_ns": 1785336740915275836
+    },
+    "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide/diffusion/fitting.py": {
+      "sha256": "4b0438e4c643a99f523366abf249bf33990ce5ea5f64be310353aea1f3fe6272",
+      "size": 2088,
+      "mtime_ns": 1785336656374583152
+    },
+    "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide/diffusion/constant.py": {
+      "sha256": "f0fe183a7e6b5020d52f80f5a68bcad203f36f653ec922637a72e3d13b9cfc2f",
+      "size": 1974,
+      "mtime_ns": 1787138090419019861
+    },
+    "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide/data/estimates.py": {
+      "sha256": "af1c5e337c1f23a47b3bf309dcb60e4899056760063415dc92b623c9a9b697b3",
+      "size": 4186,
+      "mtime_ns": 1785336656090580857
+    },
+    "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide/quantum/dmc.py": {
+      "sha256": "a953fb3d2691d668a0dea4e2edb3bfec084411b8aa5ae49515fe89412159a931",
+      "size": 10208,
+      "mtime_ns": 1785431206045287146
+    },
+    "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide/quantum/gedmd.py": {
+      "sha256": "73b002b80d8988a244004a4cde38405d0978c6b258bda847422b8c00ebc5dbee",
+      "size": 11151,
+      "mtime_ns": 1787138090519021059
+    },
+    "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide/quantum/fem.py": {
+      "sha256": "e602325ea935979e9937578da4f51e7f9a45fba4bb9d18211f1e5406ae5047ad",
+      "size": 12825,
+      "mtime_ns": 1785823767193167685
+    },
+    "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide/quantum/potential.py": {
+      "sha256": "3c60bce3e0e3a1bf7b8c21dfb754a4abc955d39eb1f160bfde8c9b7e393df85c",
+      "size": 4327,
+      "mtime_ns": 1785336657346591005
+    },
+    "/home/pires/Desktop/kvn/src/kvn/Notebooks/Paper/AlanineDipeptide/config.py": {
+      "sha256": "82501d737483ba1a0b1bb50ae88285c8ef008875f57c70aa564880a8219c6b79",
+      "size": 2016,
+      "mtime_ns": 1787514066461299224
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/COLVAR_REWEIGHT": {
+      "sha256": "86044dbc978feb0b61ecf1960437cb193c7619e3c5e3b6a4fa8550ab307ff9ac",
+      "size": 4299845,
+      "mtime_ns": 1784850931000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/HILLS": {
+      "sha256": "058fd806979b44f76b17a523c0abb545ac84f9c91a899846b2b50317a3678ba7",
+      "size": 16200185,
+      "mtime_ns": 1784850795000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/fes.dat": {
+      "sha256": "b23334915e1cec92c00135434ea31c438cad5a90d7f5b2c2ed6e7d67c918c5bb",
+      "size": 602282,
+      "mtime_ns": 1784884326000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/ala2_meta.xtc": {
+      "sha256": "f2d49e5659bacfabec94e02751a5adf56842d0e7b97ce3b3b4b7ed17ac8ba016",
+      "size": 17165136,
+      "mtime_ns": 1784850813000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/fes_0.dat": {
+      "sha256": "2ca92b52ee157944dcb2d9dd43f00a840123f41eab098dd13e9ebdf8da0d4297",
+      "size": 602282,
+      "mtime_ns": 1784883978000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/fes_1.dat": {
+      "sha256": "81be383693e7afc9efc7cc9b27af252d482423d6f287bddfc665a574820fa667",
+      "size": 602282,
+      "mtime_ns": 1784883978000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/fes_10.dat": {
+      "sha256": "b23334915e1cec92c00135434ea31c438cad5a90d7f5b2c2ed6e7d67c918c5bb",
+      "size": 602282,
+      "mtime_ns": 1784883981000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/fes_2.dat": {
+      "sha256": "216702ec6b02942254f4c6ea8a2953cf0754121936d5c067074711387441d3f9",
+      "size": 602282,
+      "mtime_ns": 1784883978000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/fes_3.dat": {
+      "sha256": "810714bf80f5ee594288532a789315d6d09aaf9dcabb9440bb20f47c868f8f2c",
+      "size": 602282,
+      "mtime_ns": 1784883979000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/fes_4.dat": {
+      "sha256": "de6a99d84f6ff9f90cf6f34c69357b5c3b195a7d414d23107ff08bbd8a938751",
+      "size": 602282,
+      "mtime_ns": 1784883979000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/fes_5.dat": {
+      "sha256": "57acc4c461de60bf3011a2dd6da0a2c596b1681a09e6126acf09495589fd506e",
+      "size": 602282,
+      "mtime_ns": 1784883980000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/fes_6.dat": {
+      "sha256": "7d72ce014847f204fcdb1dee667b5d5d0b6ed8d3d731ed79d64a926a0865376b",
+      "size": 602282,
+      "mtime_ns": 1784883980000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/fes_7.dat": {
+      "sha256": "36f2de0483bbc61f3e61e658f2f526a1e610792fdb41a1921c5c7234680c6335",
+      "size": 602282,
+      "mtime_ns": 1784883980000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/fes_8.dat": {
+      "sha256": "f44da755b1c4a23f9316ca0a9f77d42b210d95be1de702cf97c8b367a06bedbc",
+      "size": 602282,
+      "mtime_ns": 1784883981000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/fes_9.dat": {
+      "sha256": "b23334915e1cec92c00135434ea31c438cad5a90d7f5b2c2ed6e7d67c918c5bb",
+      "size": 602282,
+      "mtime_ns": 1784883981000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/Input/.DS_Store": {
+      "sha256": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+      "size": 6148,
+      "mtime_ns": 1784733344000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/Input/ala2_meta.tpr": {
+      "sha256": "6ad885fcd08ba8d6bb6156b9a65c22f450889764d36e01c28c8282fd2079a9c6",
+      "size": 47716,
+      "mtime_ns": 1784735058000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/Input/ala2_newbox.gro": {
+      "sha256": "2ab21366622db05680613ab32be17be6522e24b41a06682833264aed1ef6ff93",
+      "size": 1141,
+      "mtime_ns": 1778076164000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/Input/ala2_posres.itp": {
+      "sha256": "b986c9e44829cf0ff98153f907675ae892540018d79a283f317df9377c051c4a",
+      "size": 583,
+      "mtime_ns": 1778076164000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/Input/ala2_processed.gro": {
+      "sha256": "06c46594271a8d4196a93047e1e5769682e5565dcb34c7598464292149fe5c33",
+      "size": 1081,
+      "mtime_ns": 1778076164000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/Input/ala2_solv.gro": {
+      "sha256": "b764eac5098357e1952c7526d97c0ce290d94ec0d37bb380ee4f469e49aafe80",
+      "size": 70261,
+      "mtime_ns": 1778076164000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/Input/ala2_topol.top": {
+      "sha256": "4147cddfa58c3f7f40a58a867cde49b67dd899139364a0b74091a02ab860fe76",
+      "size": 7015,
+      "mtime_ns": 1778076164000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/Input/md-amber_temp.mdp": {
+      "sha256": "47b23f8f60a52ae53c3acf8a95979d46a80ddff22af6f1a518baa0480a7ae685",
+      "size": 1474,
+      "mtime_ns": 1784835862000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/Input/plumed.dat": {
+      "sha256": "06b562e15545adba9d1aba643fad328c1e70b6f25d687ae96c8899e59a519473",
+      "size": 320,
+      "mtime_ns": 1784805836000000001
+    },
+    "/home/pires/Desktop/kvn/src/kvn/data/Ala2_MetaD/Input/plumed_reweight.dat": {
+      "sha256": "d8bfa8b8231948d47c216ce9f93cfe7370a84bcb250d91710013c8ceed584001",
+      "size": 514,
+      "mtime_ns": 1784807004000000001
+    }
+  }
+}
