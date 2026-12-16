@@ -13,6 +13,7 @@ AlanineDipeptide/figures/
 
 # Paper drafts and compiled documents (kept out of the code repository)
 *.tex
+*.bib
 *.pdf
 
 # Editor annotation folders
