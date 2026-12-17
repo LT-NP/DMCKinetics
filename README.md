@@ -150,8 +150,9 @@ This should output the file `DecaAlanine/figures/spectrum_structures_typical_com
 To compute everything from the raw simulation data, run the commands in order:
 
 ```bash
-# MD targets and maximum-likelihood fine-tuning of the free energy
+# MD targets, score-matching training of the free-energy network and its maximum-likelihood fine-tuning
 .venv/bin/python DecaAlanine/md_targets.py
+.venv/bin/python DecaAlanine/train_score_matching.py
 .venv/bin/python DecaAlanine/train_ml.py finetune_a
 
 # Four DMC runs initialized from MD
