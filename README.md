@@ -1,6 +1,14 @@
-# How to reproduce the figures
+# DMCKinetics
 
-## 0. Get the code and the data
+Code and analysis for **Kinetic Analysis of Classical Molecular Dynamics using Quantum Monte Carlo**
+
+Luís Tadeu Nascimento Pires, Stefan Klus, and Feliks Nüske
+
+[Data on Zenodo](https://doi.org/10.5281/zenodo.25295801) · [Code on GitHub](https://github.com/LT-NP/DMCKinetics)
+
+## How to reproduce the figures
+
+### 0. Get the code and the data
 
 Clone the repository and enter it:
 
@@ -9,7 +17,7 @@ git clone https://github.com/LT-NP/DMCKinetics.git
 cd DMCKinetics
 ```
 
-The data is on Zenodo: https://doi.org/10.5281/zenodo.XXXXXXX. 
+The data is on Zenodo: https://doi.org/10.5281/zenodo.25295801.
 
 There are two ways to reproduce the figures:
 
@@ -22,14 +30,14 @@ Download the zips into the `DMCKinetics` folder and unzip them there; each zip p
 For example, for the saved results:
 
 ```bash
-curl -LO https://zenodo.org/records/XXXXXXX/files/SavedResults.zip
+curl -LO https://zenodo.org/records/25295801/files/SavedResults.zip
 unzip SavedResults.zip
 ```
 
 Run every command below from the `DMCKinetics` folder.
 
 
-## 1. One-time setup
+### 1. One-time setup
 
 Note that [uv](https://docs.astral.sh/uv/) is not enough for the FEM parts of the code, so [micromamba](https://mamba.readthedocs.io/) is used instead.
 
@@ -52,7 +60,7 @@ For a fresh installation or to recompute FEM references, also create the FEM env
 micromamba create --prefix "$PWD/.fem-env" --file environment-fem.yml --yes
 ```
 
-## 2. Model systems (DoubleWell and LemonSlice)
+### 2. Model systems (DoubleWell and LemonSlice)
 
 Run the plotting script in the FEM environment:
 
@@ -77,7 +85,7 @@ Run with `--refresh all` to force recomputing everything from scratch:
 micromamba run --prefix "$PWD/.fem-env" python ModelSystems/plot_figures.py --refresh all
 ```
 
-## 3. Coupled LemonSlice
+### 3. Coupled LemonSlice
 
 ```bash
 # skips computation if the data is already available (see the zeroth-step!)
@@ -97,7 +105,7 @@ micromamba run --prefix "$PWD/.fem-env" python CoupledLemonSlice/compute_data.py
 uv run --locked --extra coupled python CoupledLemonSlice/plot_figures.py --refresh all
 ```
  
-## 4. Alanine dipeptide (MD and metadynamics)
+### 4. Alanine dipeptide (MD and metadynamics)
 
 ```bash
 uv sync --locked --extra alanine
@@ -135,7 +143,7 @@ The figures used in the paper are:
 - `AlanineDipeptideMetadynamics/figures/free_energy_diffusion_reweighted_final_v4.pdf`
 - `AlanineDipeptideMetadynamics/figures/eigenvalues_timescales.pdf`
  
-## 5. Deca-alanine
+### 5. Deca-alanine
 
 Deca-alanine uses the same environment as section 4 (`uv sync --locked --extra alanine`).
 
@@ -175,7 +183,7 @@ Then run the commands in order:
 ```
   
   
-## Extra: installing VMD
+### Extra: installing VMD
 
 Recomputing the deca-alanine figure from the raw data (section 5) renders molecular structures with [VMD](https://www.ks.uiuc.edu/Research/vmd/).
 The code was tested with VMD 2.0.0.
