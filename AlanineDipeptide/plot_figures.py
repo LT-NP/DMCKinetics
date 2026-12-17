@@ -3,9 +3,9 @@
 Reads saved results, running the pipeline only if missing or requested, and writes the three
 paper figures to figures/:
 
-- free_energy_diffusion_v4.pdf: histogram vs network free energy, binned tensor;
+- free_energy_diffusion.pdf: histogram vs network free energy, binned tensor;
 - QuantumPotentials.pdf: quantum potentials, bins without MD samples left white;
-- eigenvalues_timescales_combined.pdf: spectrum of the long plain-DMC run
+- eigenvalues_timescales.pdf: spectrum of the long plain-DMC run
   (``long_dmc.py``, data/long_dmc), if present.
 
 With ``--tensor unconstrained`` the figures go to figures/unconstrained/.
@@ -488,7 +488,7 @@ def plot_long_dmc(directory, figures):
     """Spectrum of the long plain-DMC run in ``directory``."""
     results = dict(np.load(directory / "results.npz"))
     spectrum = rates_to_spectrum({label: results[f"{label}_rates"] for label in ("tensor", "constant")})
-    plot_eigenvalues_timescales_combined(spectrum, figures / "eigenvalues_timescales_combined.pdf")
+    plot_eigenvalues_timescales_combined(spectrum, figures / "eigenvalues_timescales.pdf")
 
 
 def main():
@@ -504,7 +504,7 @@ def main():
     figures.mkdir(parents=True, exist_ok=True)
     with np.load(results_file, allow_pickle=False) as saved:
         results = dict(saved)
-    plot_free_energy_diffusion(results, figures / "free_energy_diffusion_v4.pdf",
+    plot_free_energy_diffusion(results, figures / "free_energy_diffusion.pdf",
                                horizontal_top=True, cross_cmap="viridis")
     plot_quantum_potentials(results, figures / "QuantumPotentials.pdf")
     if args.tensor == "constrained" and (LONG_DMC / "results.npz").exists():

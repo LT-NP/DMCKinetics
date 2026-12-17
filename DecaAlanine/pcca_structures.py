@@ -19,7 +19,8 @@ the maximum-likelihood network ``finetune_a`` are:
    (``data/basis/MODEL.json``, ``MODEL_state.json``, ``md.json``).
 
 Writes ``data/pcca/[TAG_]MODEL/results.npz``, ``data/pcca/[TAG_]MODEL/structures/``
-and ``figures/spectrum_structures[_TAG][_combined]_MODEL.pdf``, with MODEL the
+and ``figures/spectrum_structures.pdf`` for the paper. Other layouts use
+``figures/spectrum_structures[_TAG][_combined]_MODEL.pdf``, with MODEL the
 ``--model`` label and TAG such as ``3states_modes12`` for other mode choices.
 Unchanged renders are reused. Without the MD trajectories (``data/md``) the saved
 renders are used as they are. ``--fast-render`` renders with 16 threads, no
@@ -37,7 +38,7 @@ mean helix count (walkers). Outputs get the tag ``typical``.
 
 ``--spectrum combined`` replaces the two spectrum panels by the one-panel
 eigenvalue/timescale plot of ``plot_spectrum.py`` (alanine dipeptide style,
-DMC rates, ``--modes`` modes) and adds ``_combined`` to the figure name.
+DMC rates, ``--modes`` modes).
 """
 
 import argparse
@@ -309,6 +310,8 @@ def main():
     combined = args.spectrum == "combined"
     suffix = (("_" + tag if tag else "") + ("_combined" if combined else "") + "_" + args.model
               + ("_fast" if args.fast_render else ""))
+    if tag == "typical" and combined and args.model == PAPER_MODEL and not args.fast_render:
+        suffix = ""
     plot(results, images, HERE / "figures" / f"spectrum_structures{suffix}.pdf",
          combined_modes=args.modes if combined else None, model=args.model)
 

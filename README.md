@@ -73,7 +73,7 @@ You can also use `uv run --locked python ModelSystems/plot_figures.py` if both s
 
 This should output the following files:
 
-- `ModelSystems/figures/classical_quantum_potentials_v2.pdf`
+- `ModelSystems/figures/classical_quantum_potentials.pdf`
 - `ModelSystems/DoubleWell/figures/eigenvalues_timescales.pdf`
 - `ModelSystems/DoubleWell/figures/dmc_convergence.pdf`
 - `ModelSystems/LemonSlice/figures/eigenvalues_timescales.pdf`
@@ -96,7 +96,7 @@ This should output the following files to `CoupledLemonSlice/figures/`:
 
 - `potential_free_energy.pdf`
 - `free_energy_quantum_potential.pdf`
-- `eigenvalues_timescales_model_system_style_v3.pdf`
+- `eigenvalues_timescales.pdf`
 
 To ignore all cached results and recompute everything from scratch:
 
@@ -137,10 +137,10 @@ Then run the three commands of each version in order:
  
 The figures used in the paper are:
 
-- `AlanineDipeptide/figures/free_energy_diffusion_v4.pdf`
+- `AlanineDipeptide/figures/free_energy_diffusion.pdf`
 - `AlanineDipeptide/figures/QuantumPotentials.pdf`
-- `AlanineDipeptide/figures/eigenvalues_timescales_combined.pdf`
-- `AlanineDipeptideMetadynamics/figures/free_energy_diffusion_reweighted_final_v4.pdf`
+- `AlanineDipeptide/figures/eigenvalues_timescales.pdf`
+- `AlanineDipeptideMetadynamics/figures/free_energy_diffusion.pdf`
 - `AlanineDipeptideMetadynamics/figures/eigenvalues_timescales.pdf`
  
 ### 5. Deca-alanine
@@ -153,7 +153,7 @@ Reproduce the figure from saved results:
 .venv/bin/python DecaAlanine/pcca_structures.py
 ```
 
-This should output the file `DecaAlanine/figures/spectrum_structures_typical_combined_md41_44.pdf`.
+This should output the file `DecaAlanine/figures/spectrum_structures.pdf`.
 
 To compute everything from the raw simulation data, first download and unzip `DecaAlanine_raw.zip` from Zenodo (see step 0).
 The last command renders the molecular structures with [VMD](https://www.ks.uiuc.edu/Research/vmd/), which must be on the `PATH` (see [Extra: installing VMD](#extra-installing-vmd)).

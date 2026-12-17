@@ -1,6 +1,6 @@
 """Render the two metadynamics paper figures from saved numerical arrays.
 
-free_energy_diffusion_reweighted_final_v4.pdf comes from
+free_energy_diffusion.pdf comes from
 ``plot_reweighted_free_energy.py`` (reads data/results.npz, built by
 ``compute_data.py``). eigenvalues_timescales.pdf comes from the long plain-DMC
 run (``long_dmc.py``, data/long_dmc), if present.

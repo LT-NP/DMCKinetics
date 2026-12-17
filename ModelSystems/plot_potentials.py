@@ -51,7 +51,7 @@ def main():
         for ax in lemon_slice_axes[1:]:
             plt.setp(ax.texts, fontsize=28)
 
-        save_figure(fig, Path(__file__).resolve().parent / "figures", "classical_quantum_potentials_v2")
+        save_figure(fig, Path(__file__).resolve().parent / "figures", "classical_quantum_potentials")
     summary("ModelSystems potentials")
 
 

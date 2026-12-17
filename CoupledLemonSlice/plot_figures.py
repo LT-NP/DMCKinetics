@@ -425,7 +425,7 @@ def plot_eigenvalues_timescales(data, directory):
     axes[1].yaxis.label.set_size(SPECTRUM_FONTS["error_label"])
     axes[1].tick_params(axis="y", which="both", labelsize=SPECTRUM_FONTS["error_tick"])
     axes[1].yaxis.get_offset_text().set_fontsize(SPECTRUM_FONTS["error_tick"])
-    save_figure(fig, directory, "eigenvalues_timescales")
+    save_figure(fig, directory, "eigenvalues_timescales_with_errors")
 
 
 def main():

@@ -6,8 +6,8 @@ dashed line the constant-diffusion control. Reads data/spectrum.npz and, for
 the a_0 control, data/spectrum_a0.npz (see constant_diffusion_a0.py). Writes
 figures/eigenvalues_timescales_model_system_style.pdf. Cached data is reused;
 use --refresh STAGES to recompute. plot_figures.py writes only the
-eigenvalue-only version. This script also writes a two-row version, *_v2.pdf, and an eigenvalue-only
-version, *_v3.pdf.
+eigenvalue-only version, figures/eigenvalues_timescales.pdf. This script
+also writes a two-row version, *_v2.pdf.
 """
 
 import argparse
@@ -229,7 +229,7 @@ def plot_eigenvalues_only(data, directory):
         0.97, 0.07, str(data["annotation"]), transform=ax.transAxes, ha="right", va="bottom",
         fontsize=SPECTRUM_FONTS["annotation"], bbox=SPECTRUM_ANNOTATION_BOX,
     )
-    save_figure(fig, directory, "eigenvalues_timescales_model_system_style_v3")
+    save_figure(fig, directory, "eigenvalues_timescales")
 
 
 def load_spectrum(data_dir):

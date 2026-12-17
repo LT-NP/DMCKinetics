@@ -20,7 +20,7 @@ PLUMED writes well-tempered hill heights multiplied by gamma/(gamma-1). The
 script rescales them by a factor fitted so that the summed hills reproduce
 PLUMED's own final bias in ``COLVAR_REWEIGHT``, and prints that check.
 
-Output: figures/free_energy_diffusion_reweighted_final_v4.pdf, the ``final``
+Output: figures/free_energy_diffusion.pdf, the ``final``
 version in the v4 style of the MD figure (every colorbar horizontal below its
 panels, larger text, a_phipsi in viridis over its range). The ``td`` version
 is computed and its fit error printed, but not drawn.
@@ -66,7 +66,7 @@ FREE_ENERGY_COLORBAR_LABEL = r"$ F(\phi,\psi)-\min( F)$"
 TOP_FONTS = dict(title=28, label=32, tick=24, colorbar_label=26, colorbar_tick=22)
 BOTTOM_FONTS = dict(title=33, label=32, tick=24, colorbar_label=26, colorbar_tick=22)
 
-# v4: matches free_energy_diffusion_v4.pdf of AlanineDipeptide/plot_figures.py.
+# v4: matches free_energy_diffusion.pdf of AlanineDipeptide/plot_figures.py.
 V4_FIGURE_SIZE = (17.2, 19.6)
 V4_ROW_HEIGHTS = (1.3, 1.0)
 V4_FREE_ENERGY_COLORBAR_LABEL = "Free energy"
@@ -300,7 +300,7 @@ def plot_final(data):
     kT = GAS_CONSTANT_KJ_MOL_K * json.loads(str(data["config"]))["shared"]["temperature_k"]
     free, centres, _ = reweighted_free_energy(phi, psi, final_bias / kT, kT)
     draw(data, free, centres, HISTOGRAM_TITLE, kT,
-         DIRECTORY / "figures/free_energy_diffusion_reweighted_final_v4.pdf", v4=True)
+         DIRECTORY / "figures/free_energy_diffusion.pdf", v4=True)
 
 
 def main():
@@ -368,7 +368,7 @@ def main():
                 centres_1d,
                 title,
                 kT,
-                DIRECTORY / "figures/free_energy_diffusion_reweighted_final_v4.pdf",
+                DIRECTORY / "figures/free_energy_diffusion.pdf",
                 v4=True,
             )
 
