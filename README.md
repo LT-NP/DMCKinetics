@@ -145,7 +145,7 @@ With the four saved runs and the MD and both DMC spectra available, regenerate t
   --model md41_44 --burn-in 20 --select typical --spectrum combined --refresh
 ```
 
-This should output the file `DecaAlanine/figures/spectrum_structures_typical_combined.pdf`.
+This should output the file `DecaAlanine/figures/spectrum_structures_typical_combined_md41_44.pdf`.
 
 To compute everything from the raw simulation data, run the commands in order:
 

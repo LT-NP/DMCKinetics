@@ -18,11 +18,12 @@ the maximum-likelihood network ``finetune_a``:
 3. The spectrum panels take the in-sample rates of ``basis_study.py``
    (``data/basis/MODEL.json``, ``MODEL_state.json``, ``md.json``).
 
-Writes ``data/pcca[/TAG]/results.npz``, ``data/pcca[/TAG]/structures/`` and
-``figures/spectrum_structures[_TAG].pdf``, with TAG such as ``3states_modes12``
-for other mode choices. Unchanged renders are reused. ``--fast-render`` renders
-with 16 threads, no shadows and 1000x1250 pixels into ``structures_fast/`` and
-``spectrum_structures[_TAG]_fast.pdf``. ``--drop STATE:SAMPLE`` leaves a selected
+Writes ``data/pcca/[TAG_]MODEL/results.npz``, ``data/pcca/[TAG_]MODEL/structures/``
+and ``figures/spectrum_structures[_TAG][_combined]_MODEL.pdf``, with MODEL the
+``--model`` label and TAG such as ``3states_modes12`` for other mode choices.
+Unchanged renders are reused. ``--fast-render`` renders with 16 threads, no
+shadows and 1000x1250 pixels into ``structures_fast/`` and
+``spectrum_structures[_TAG][_combined]_MODEL_fast.pdf``. ``--drop STATE:SAMPLE`` leaves a selected
 frame out of the render (e.g. ``2:0`` for ``state2_sample00``, the best-scoring one).
 
 ``--select typical`` shows typical members instead of the highest scores: each
@@ -278,7 +279,7 @@ def main():
            f"{1 + len(args.slow_modes)}states_modes{''.join(map(str, args.slow_modes))}")
     if args.select == "typical":
         tag = (tag + "_" if tag else "") + "typical"
-    out_dir = OUT / tag
+    out_dir = OUT / (tag + "_" + args.model if tag else args.model)
     if args.refresh or not (out_dir / "results.npz").exists():
         compute(args.runs, args.burn_in, args.model, args.device, args.seed, args.slow_modes, out_dir, args.select)
     results = load_npz(out_dir / "results.npz")
@@ -297,7 +298,8 @@ def main():
     )
     (HERE / "figures").mkdir(exist_ok=True)
     combined = args.spectrum == "combined"
-    suffix = ("_" + tag if tag else "") + ("_combined" if combined else "") + ("_fast" if args.fast_render else "")
+    suffix = (("_" + tag if tag else "") + ("_combined" if combined else "") + "_" + args.model
+              + ("_fast" if args.fast_render else ""))
     plot(results, images, HERE / "figures" / f"spectrum_structures{suffix}.pdf",
          combined_modes=args.modes if combined else None, model=args.model)
 

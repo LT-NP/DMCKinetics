@@ -1,12 +1,11 @@
 """MetaD free-energy figure with the reweighted MetaD histogram in the top-left panel.
 
-Similar to ``plot_free_energy_diffusion.py`` (whose drawing helpers it reuses),
-but the top row compares
+The top row compares
 
 - left: -kT ln of the histogram of the MetaD frames, reweighted to remove the bias;
 - right: the Fourier fit of the MetaD free energy (``energy_fit``), the surface DMC uses.
 
-The bottom row (fitted diffusion tensor) is unchanged. Two versions are written:
+The bottom row shows the fitted diffusion tensor. Two versions are written:
 
 - ``final``: every frame i is weighted by exp(V_final(s_i)/kT), with V_final the
   final accumulated bias at the frame's (phi, psi) (``COLVAR_REWEIGHT``, column
@@ -28,7 +27,6 @@ is computed and its fit error printed, but not drawn.
 """
 
 import json
-import sys
 from pathlib import Path
 
 import matplotlib
@@ -41,10 +39,13 @@ from matplotlib.ticker import MaxNLocator
 from scipy.interpolate import RegularGridInterpolator
 
 DIRECTORY = Path(__file__).resolve().parent
-sys.path.insert(0, str(DIRECTORY.parent))
-from AlanineDipeptideMetadynamics import plot_free_energy_diffusion as base
-
 RAW = DIRECTORY / "data/raw"
+GAS_CONSTANT_KJ_MOL_K = 8.314462618e-3
+ENERGY_CMAP = "magma"
+DIAGONAL_CMAP = "viridis"
+CROSS_CMAP = "coolwarm"
+DIFFUSION_LEVELS = 24
+SAVE_DPI = 300
 FRAME_SPACING_PS = 0.2  # nstxout = 100 steps of 2 fs
 BINS = 50  # histogram bins per angle
 GRID = 128  # grid for the c(t) integrals
@@ -71,6 +72,22 @@ V4_ROW_HEIGHTS = (1.3, 1.0)
 V4_FREE_ENERGY_COLORBAR_LABEL = "Free energy"
 V4_TOP_FONTS = dict(title=34, label=32, tick=24, colorbar_label=32, colorbar_tick=26)
 V4_BOTTOM_FONTS = dict(title=33, label=32, tick=24, colorbar_label=32, colorbar_tick=26)
+
+
+def contour_field(ax, phi, psi, values, levels, cmap, *, extend, contour_lines=True):
+    """Wrap neighboring cells so contours cover the periodic domain edges."""
+    x = np.r_[phi[-1] - 2 * np.pi, phi, phi[0] + 2 * np.pi]
+    y = np.r_[psi[-1] - 2 * np.pi, psi, psi[0] + 2 * np.pi]
+    field = np.pad(values, 1, mode="wrap")
+    filled = ax.contourf(x, y, field, levels=levels, cmap=cmap, extend=extend)
+    # Matching edges avoid hairline seams between vector-filled regions.
+    filled.set_edgecolor("face")
+    filled.set_linewidth(0.1)
+    if contour_lines:
+        ax.contour(
+            x, y, field, levels=levels[::2], colors="white", linewidths=0.3, alpha=0.45
+        )
+    return filled
 
 
 def colorbar_extend(levels, *fields):
@@ -169,13 +186,13 @@ def draw(data, free, centres, title, kT, output, v4=False):
     energy_axes = [fig.add_subplot(top[0, i]) for i in range(2)]
     tensor_axes = [fig.add_subplot(bottom[0, i]) for i in range(3)]
     for ax, (x, y, surface, label) in zip(energy_axes, panels):
-        image = base.contour_field(
+        image = contour_field(
             ax,
             x,
             y,
             surface - np.nanmin(surface),
             FREE_ENERGY_LEVELS,
-            base.ENERGY_CMAP,
+            ENERGY_CMAP,
             extend="max",
         )
         ax.set_title(label, fontsize=top_fonts["title"])
@@ -193,16 +210,16 @@ def draw(data, free, centres, title, kT, output, v4=False):
     n = tensor.shape[0]
     axis = np.linspace(-np.pi, np.pi, n, endpoint=False) + np.pi / n
     diagonal = np.r_[tensor[..., 0, 0].ravel(), tensor[..., 1, 1].ravel()]
-    diagonal_levels = np.linspace(diagonal.min(), diagonal.max(), base.DIFFUSION_LEVELS)
+    diagonal_levels = np.linspace(diagonal.min(), diagonal.max(), DIFFUSION_LEVELS)
     if v4:
         # Viridis over the sampled range, like the diagonal components.
-        cross_cmap = base.DIAGONAL_CMAP
+        cross_cmap = DIAGONAL_CMAP
         cross_levels = np.linspace(tensor[..., 0, 1].min(), tensor[..., 0, 1].max(),
-                                   base.DIFFUSION_LEVELS)
+                                   DIFFUSION_LEVELS)
     else:
-        cross_cmap = base.CROSS_CMAP
+        cross_cmap = CROSS_CMAP
         cross_limit = np.max(np.abs(tensor[..., 0, 1]))
-        cross_levels = np.linspace(-cross_limit, cross_limit, base.DIFFUSION_LEVELS + 1)
+        cross_levels = np.linspace(-cross_limit, cross_limit, DIFFUSION_LEVELS + 1)
     # The two diagonal panels share one colorbar, so they share its arrows.
     diagonal_extend = colorbar_extend(diagonal_levels, tensor[..., 0, 0], tensor[..., 1, 1])
     extends = (diagonal_extend, diagonal_extend, colorbar_extend(cross_levels, tensor[..., 0, 1]))
@@ -211,7 +228,7 @@ def draw(data, free, centres, title, kT, output, v4=False):
         tensor_axes,
         ((0, 0), (1, 1), (0, 1)),
         (diagonal_levels, diagonal_levels, cross_levels),
-        (base.DIAGONAL_CMAP, base.DIAGONAL_CMAP, cross_cmap),
+        (DIAGONAL_CMAP, DIAGONAL_CMAP, cross_cmap),
         (
             r"$a_{\phi\phi}(\phi,\psi)$",
             r"$a_{\psi\psi}(\phi,\psi)$",
@@ -220,7 +237,7 @@ def draw(data, free, centres, title, kT, output, v4=False):
         extends,
     ):
         images.append(
-            base.contour_field(
+            contour_field(
                 ax,
                 axis,
                 axis,
@@ -267,7 +284,7 @@ def draw(data, free, centres, title, kT, output, v4=False):
         bar.minorticks_off()
     output.parent.mkdir(parents=True, exist_ok=True)
     with plt.rc_context({"pdf.compression": 9}):
-        fig.savefig(output, dpi=base.SAVE_DPI)
+        fig.savefig(output, dpi=SAVE_DPI)
     plt.close(fig)
     print(f"Saved {output}")
 
@@ -280,7 +297,7 @@ def plot_final(data):
         # Older results saved the final bias but omitted the corresponding angles.
         phi, psi, final_bias = np.loadtxt(RAW / "COLVAR_REWEIGHT", comments="#",
                                          usecols=(1, 2, 3), unpack=True)
-    kT = base.GAS_CONSTANT_KJ_MOL_K * json.loads(str(data["config"]))["shared"]["temperature_k"]
+    kT = GAS_CONSTANT_KJ_MOL_K * json.loads(str(data["config"]))["shared"]["temperature_k"]
     free, centres, _ = reweighted_free_energy(phi, psi, final_bias / kT, kT)
     draw(data, free, centres, HISTOGRAM_TITLE, kT,
          DIRECTORY / "figures/free_energy_diffusion_reweighted_final_v4.pdf", v4=True)
@@ -296,7 +313,7 @@ def main():
     with np.load(DIRECTORY / "data/results.npz", allow_pickle=False) as saved:
         data = dict(saved)
     kT = (
-        base.GAS_CONSTANT_KJ_MOL_K
+        GAS_CONSTANT_KJ_MOL_K
         * json.loads(str(data["config"]))["shared"]["temperature_k"]
     )
     phi, psi, final_bias = colvar[:, 1], colvar[:, 2], colvar[:, 3]
