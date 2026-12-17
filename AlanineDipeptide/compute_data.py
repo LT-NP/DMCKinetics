@@ -4,7 +4,7 @@ Pipeline (``prepare``), each step reusing saved output unless refreshed:
 
 1. ``preprocessing.py``: dihedrals, coarse forces and diffusion tensors that
    respect the MD's X-H bond constraints (data/trajectory.npz).
-2. ``validate_forces.py`` (and ``validate_constraints.py``): model-free checks
+2. ``validate_forces.py``: model-free checks
    of those forces. Stops on failure.
 3. ``train.py``: the force-matching network; then ``validate_model.py`` gates
    it against the MD. Stops on failure.

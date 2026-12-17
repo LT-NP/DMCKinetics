@@ -3,8 +3,7 @@
 Same network, loss, sampler and optimizer as the original
 (``AlanineDipeptide.force_matching.training`` with
 ``AlanineDipeptide.compute_data.FORCE_MATCHING_CONFIG``). Only the settings in
-``OVERRIDES`` differ; they were chosen with the short pilots in
-``pilot_training.py``:
+``OVERRIDES`` differ; they were chosen with short training pilots:
 
 - No curvature penalties (``max_laplacian_penalty = max_hessian_penalty = 0``).
   With the original caps the calibrated weights sit at the caps (1e-3, 1e-4),
@@ -21,8 +20,8 @@ Same network, loss, sampler and optimizer as the original
   instead of 320 epochs selected by validation loss. The per-frame forces are
   noise-dominated: the validation force loss moves by about 1e-4 while
   longer training lowers the phi=0 barrier (oversampled sparse bins get their
-  noise fitted). ``epoch_scan.py`` trained 1, 2, 3, 5, 8 and 12 epochs and
-  ran the gates of ``validate_model.py``, which compare the model with the
+  noise fitted). Networks trained for 1, 2, 3, 5, 8 and 12 epochs were run
+  through the gates of ``validate_model.py``, which compare the model with the
   MD's occupancy, including sparse and empty bins. Epochs 1-5 pass; 8 and 12
   fail (and so did a 19-epoch run). Among the passing ones, 5 epochs agrees
   best with the sparse-bin occupancy. Kinetic references (MSM, MetaD) were

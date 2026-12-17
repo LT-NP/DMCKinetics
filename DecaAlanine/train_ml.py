@@ -19,8 +19,7 @@ maximum likelihood. Training uses MD runs 0-4, as the original network.
 Every ``--eval-every`` updates the chains are scored against the MD targets
 (``md_targets.py``) and the held-out score-matching loss (runs 5-6) is
 recorded; the weights are saved in ``data/ml/LABEL/``. Chain statistics are a
-progress monitor only: a model is judged by independent long populations
-(``validate_model.py``).
+progress monitor only: a model is judged by independent long populations.
 """
 
 import argparse
