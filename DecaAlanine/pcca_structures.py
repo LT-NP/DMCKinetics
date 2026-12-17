@@ -21,7 +21,8 @@ the maximum-likelihood network ``finetune_a``:
 Writes ``data/pcca/[TAG_]MODEL/results.npz``, ``data/pcca/[TAG_]MODEL/structures/``
 and ``figures/spectrum_structures[_TAG][_combined]_MODEL.pdf``, with MODEL the
 ``--model`` label and TAG such as ``3states_modes12`` for other mode choices.
-Unchanged renders are reused. ``--fast-render`` renders with 16 threads, no
+Unchanged renders are reused. Without the MD trajectories (``data/md``) the saved
+renders are used as they are. ``--fast-render`` renders with 16 threads, no
 shadows and 1000x1250 pixels into ``structures_fast/`` and
 ``spectrum_structures[_TAG][_combined]_MODEL_fast.pdf``. ``--drop STATE:SAMPLE`` leaves a selected
 frame out of the render (e.g. ``2:0`` for ``state2_sample00``, the best-scoring one).
@@ -291,11 +292,19 @@ def main():
             for state in range(len(results["selected_run_ids"]))]
     selected = {key: [results["selected_" + key][state][rows] for state, rows in enumerate(kept)]
                 for key in ("run_ids", "xtc_frames", "angles")}
-    images = render_groups(
-        MD_DIR, out_dir / ("structures_fast" if args.fast_render else "structures"), selected["run_ids"],
-        selected["xtc_frames"], selected["angles"], load_npz(DATASET)["atom_quads"],
-        force=args.render, **config,
-    )
+    render_dir = out_dir / ("structures_fast" if args.fast_render else "structures")
+    if (MD_DIR / "structure.gro").exists():
+        images = render_groups(
+            MD_DIR, render_dir, selected["run_ids"],
+            selected["xtc_frames"], selected["angles"], load_npz(DATASET)["atom_quads"],
+            force=args.render, **config,
+        )
+    else:
+        images = [render_dir / f"state{state}.png" for state in range(len(kept))]
+        missing = [str(image) for image in images if not image.exists()]
+        if missing:
+            sys.exit(f"No MD trajectories in {MD_DIR} and no saved renders: {', '.join(missing)}")
+        print(f"No MD trajectories in {MD_DIR}; using the saved renders in {render_dir}.", flush=True)
     (HERE / "figures").mkdir(exist_ok=True)
     combined = args.spectrum == "combined"
     suffix = (("_" + tag if tag else "") + ("_combined" if combined else "") + "_" + args.model
