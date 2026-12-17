@@ -2,12 +2,12 @@
 
     python DecaAlanine/pcca_structures.py [--slow-modes 1 2 3] [--refresh] [--render]
 
-The original figure layout (eigenvalues and timescales
-on top, the four PCCA+ groups as VMD renders below, ordered by helicity), for
-the maximum-likelihood network ``finetune_a``:
+By default the figure uses typical members and a combined spectrum.
+Use --select score --spectrum pair for the original layout. The steps for
+the maximum-likelihood network ``finetune_a`` are:
 
 1. gEDMD with constant diffusion in the "+ residue 2" basis (257 functions)
-   on the pooled DMC snapshots of the four starts (t >= burn-in).
+   on the pooled DMC snapshots of the four DMC runs initialized from MD (t >= burn-in).
 2. PCCA+ on the constant and the slow eigenfunctions ``--slow-modes``
    (default 1 2 3: four groups, as in the paper) of a subsample
    of the walkers. DMC walkers have no atoms, so each group is shown by MD
@@ -58,6 +58,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
+from DecaAlanine import PAPER_MODEL, PAPER_RUNS
 from DecaAlanine import spectrum_style as paper_style
 from DecaAlanine.inputs import MD_DIR, ORIGINAL_DIR, RENDER_CONFIG, load_npz
 from DecaAlanine.structures import helix_counts, render_groups
@@ -69,7 +70,6 @@ from py_molkin.util.pcca import pcca
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "data" / "pcca"
 DATASET = ORIGINAL_DIR / "dataset.npz"
-RUNS = ("val_ftA_uniform", "val_ftA_helix", "val_ftA_extended", "val_ftA_train")
 BASIS = "+ residue 2"
 DEFAULT_SLOW_MODES = [1, 2, 3]
 MD_FRAMES, SAMPLES_PER_STATE, PCCA_WALKERS = 1_000, 10, 200_000
@@ -255,9 +255,9 @@ def draw_structures(fig, structure_axes, resized, common_width, common_height):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--runs", nargs="+", default=list(RUNS))
+    parser.add_argument("--runs", nargs="+", default=list(PAPER_RUNS))
     parser.add_argument("--burn-in", type=float, default=20.0)
-    parser.add_argument("--model", default="ftA4", help="basis_study label of the DMC rates.")
+    parser.add_argument("--model", default=PAPER_MODEL, help="basis_study label of the DMC rates.")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--slow-modes", type=int, nargs="+", default=DEFAULT_SLOW_MODES,
@@ -266,10 +266,10 @@ def main():
     parser.add_argument("--render", action="store_true", help="Render again even when unchanged.")
     parser.add_argument("--fast-render", action="store_true",
                         help="16 threads, no shadows, 1000x1250 pixels; separate folder and figure.")
-    parser.add_argument("--select", choices=("score", "typical"), default="score",
-                        help="Frames shown per group: highest PCCA+ scores (paper) or typical members.")
-    parser.add_argument("--spectrum", choices=("pair", "combined"), default="pair",
-                        help="Top row: eigenvalue and timescale panels (paper) or one combined panel.")
+    parser.add_argument("--select", choices=("score", "typical"), default="typical",
+                        help="Frames shown per group: highest PCCA+ scores or typical members (default).")
+    parser.add_argument("--spectrum", choices=("pair", "combined"), default="combined",
+                        help="Top row: eigenvalue and timescale panels or one combined panel (default).")
     parser.add_argument("--modes", type=int, default=plot_spectrum.DEFAULT_MODES,
                         help="Modes in the combined spectrum panel.")
     parser.add_argument("--drop", nargs="+", default=[], metavar="STATE:SAMPLE",

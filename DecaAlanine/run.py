@@ -1,7 +1,9 @@
 """One exact-trial DMC population of the deca-alanine model, with recordings.
 
-    python DecaAlanine/run.py NAME --start train --walkers 100000 \
-        --time 10 --dt-factor 16 [--euler] [--state] [--seed S] [--no-branching]
+    python DecaAlanine/run.py NAME [--seed S] [--euler] [--state] [--no-branching]
+
+The four run names in the README use the fine-tuned network and paper
+sampling settings. Other names use the original network by default.
 
 Writes ``data/runs/NAME.npz`` with, every ``--record`` time units:
 
@@ -32,6 +34,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from DecaAlanine import PAPER_RUNS
 from DecaAlanine.sampler import ExactTrialSampler, helix_counts_torch, load_model, original_local_energy
 
 RUN_DIR = Path(__file__).resolve().parent / "data" / "runs"
@@ -63,22 +66,36 @@ def main():
     parser.add_argument("name")
     parser.add_argument("--start", default="train", choices=("train", "heldout", "helix", "extended", "uniform", "file"))
     parser.add_argument("--start-file", default=None, help="With --start file: .npy of walkers, or a run .npz (final_walkers).")
-    parser.add_argument("--walkers", type=int, default=100_000)
-    parser.add_argument("--time", type=float, default=10.0)
+    parser.add_argument("--walkers", type=int)
+    parser.add_argument("--time", type=float)
     parser.add_argument("--dt-factor", type=float, default=16.0, help="Multiple of the original time step.")
     parser.add_argument("--euler", action="store_true", help="Plain Euler move (no Metropolis test).")
     parser.add_argument("--state", action="store_true", help="State-dependent diffusion s(z) a0.")
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--record", type=float, default=0.05)
-    parser.add_argument("--tracked", type=int, default=2000)
+    parser.add_argument("--record", type=float)
+    parser.add_argument("--tracked", type=int)
     parser.add_argument("--snapshot-walkers", type=int, default=20_000)
-    parser.add_argument("--snapshot-every", type=int, default=5)
+    parser.add_argument("--snapshot-every", type=int)
     parser.add_argument("--branching", action=argparse.BooleanOptionalAction, default=True,
                         help="Evaluate the Hutchinson local energy and branch every step (default); "
                              "--no-branching skips it.")
-    parser.add_argument("--weights", default=None, help="State dict replacing the paper network (feasibility tests).")
+    parser.add_argument("--weights", default=None, help="Network weights to use for this run.")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
+
+    paper = args.name in PAPER_RUNS
+    if args.walkers is None:
+        args.walkers = 25_000 if paper else 100_000
+    if args.time is None:
+        args.time = 40.0 if paper else 10.0
+    if args.record is None:
+        args.record = 0.25 if paper else 0.05
+    if args.tracked is None:
+        args.tracked = 1000 if paper else 2000
+    if args.snapshot_every is None:
+        args.snapshot_every = 4 if paper else 5
+    if paper and args.weights is None:
+        args.weights = "DecaAlanine/data/ml/finetune_a/final.pt"
 
     output = RUN_DIR / f"{args.name}.npz"
     if output.exists() and not args.overwrite:

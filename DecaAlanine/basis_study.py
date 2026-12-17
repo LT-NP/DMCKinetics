@@ -1,7 +1,10 @@
 """gEDMD rates against basis size on MD frames or on saved DMC samples.
 
     python DecaAlanine/basis_study.py md            # all 800,008 MD frames
-    python DecaAlanine/basis_study.py run NAME...   # snapshots of data/runs/NAME.npz (t >= --burn-in)
+    python DecaAlanine/basis_study.py run [NAME...] # snapshots of data/runs/NAME.npz (t >= --burn-in)
+
+Without names, run uses the four paper populations, a burn-in of 20,
+CUDA and at most 641 functions.
 
 For every basis the rates are computed on all samples and on independent
 parts (MD: runs 0-3 / 4-7; DMC: each named population, or even / odd
@@ -22,6 +25,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from DecaAlanine import PAPER_MODEL, PAPER_RUNS
 from DecaAlanine.gedmd import Accumulator, cross_validated, rff_frequencies, solve, structured_frequencies
 
 OUT = Path(__file__).resolve().parent / "data" / "basis"
@@ -99,13 +103,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("source", choices=("md", "run"))
     parser.add_argument("names", nargs="*")
-    parser.add_argument("--burn-in", type=float, default=0.0)
+    parser.add_argument("--burn-in", type=float)
     parser.add_argument("--state", action="store_true", help="Use s(z) a0 in the Dirichlet form.")
-    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--device")
     parser.add_argument("--cutoff", type=float, default=1e-6)
     parser.add_argument("--label", default=None)
     parser.add_argument("--max-functions", type=int, default=None, help="Skip larger bases.")
     args = parser.parse_args()
+
+    paper = args.source == "run" and not args.names
+    if args.burn_in is None:
+        args.burn_in = 20.0 if paper else 0.0
+    if args.device is None:
+        args.device = "cuda" if paper else "cpu"
+    if paper:
+        args.names = list(PAPER_RUNS)
+        if args.max_functions is None:
+            args.max_functions = 641
+        if args.label is None:
+            args.label = PAPER_MODEL + ("_state" if args.state else "")
 
     from DecaAlanine.inputs import ORIGINAL_DIR, load_npz
     dataset = load_npz(ORIGINAL_DIR / "dataset.npz")

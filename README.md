@@ -150,8 +150,7 @@ Deca-alanine uses the same environment as section 4 (`uv sync --locked --extra a
 Reproduce the figure from saved results:
 
 ```bash
-.venv/bin/python DecaAlanine/pcca_structures.py --runs val_ftA_train ftA_md42 ftA_md43 ftA_md44 \
-  --model md41_44 --burn-in 20 --select typical --spectrum combined
+.venv/bin/python DecaAlanine/pcca_structures.py
 ```
 
 This should output the file `DecaAlanine/figures/spectrum_structures_typical_combined_md41_44.pdf`.
@@ -166,20 +165,19 @@ Then run the commands in order:
 .venv/bin/python DecaAlanine/train_score_matching.py
 .venv/bin/python DecaAlanine/train_ml.py finetune_a
 
-# Four DMC runs initialized from MD
-.venv/bin/python DecaAlanine/run.py val_ftA_train --start train --time 40 --walkers 25000 --dt-factor 16 --seed 41 --record 0.25 --snapshot-every 4 --snapshot-walkers 20000 --tracked 1000 --weights DecaAlanine/data/ml/finetune_a/final.pt
-.venv/bin/python DecaAlanine/run.py ftA_md42 --start train --time 40 --walkers 25000 --dt-factor 16 --seed 42 --record 0.25 --snapshot-every 4 --snapshot-walkers 20000 --tracked 1000 --weights DecaAlanine/data/ml/finetune_a/final.pt
-.venv/bin/python DecaAlanine/run.py ftA_md43 --start train --time 40 --walkers 25000 --dt-factor 16 --seed 43 --record 0.25 --snapshot-every 4 --snapshot-walkers 20000 --tracked 1000 --weights DecaAlanine/data/ml/finetune_a/final.pt
-.venv/bin/python DecaAlanine/run.py ftA_md44 --start train --time 40 --walkers 25000 --dt-factor 16 --seed 44 --record 0.25 --snapshot-every 4 --snapshot-walkers 20000 --tracked 1000 --weights DecaAlanine/data/ml/finetune_a/final.pt
+# These run names select the fine-tuned network and the paper’s DMC settings
+.venv/bin/python DecaAlanine/run.py val_ftA_train --seed 41
+.venv/bin/python DecaAlanine/run.py ftA_md42 --seed 42
+.venv/bin/python DecaAlanine/run.py ftA_md43 --seed 43
+.venv/bin/python DecaAlanine/run.py ftA_md44 --seed 44
 
 # gEDMD spectra of the DMC walkers (constant and state-dependent diffusion) and of the MD
-.venv/bin/python DecaAlanine/basis_study.py run val_ftA_train ftA_md42 ftA_md43 ftA_md44 --burn-in 20 --device cuda --label md41_44 --max-functions 641
-.venv/bin/python DecaAlanine/basis_study.py run val_ftA_train ftA_md42 ftA_md43 ftA_md44 --burn-in 20 --device cuda --label md41_44_state --max-functions 641 --state
+.venv/bin/python DecaAlanine/basis_study.py run
+.venv/bin/python DecaAlanine/basis_study.py run --state
 .venv/bin/python DecaAlanine/basis_study.py md
 
 # PCCA+ groups and the figure
-.venv/bin/python DecaAlanine/pcca_structures.py --runs val_ftA_train ftA_md42 ftA_md43 ftA_md44 \
-  --model md41_44 --burn-in 20 --select typical --spectrum combined --refresh
+.venv/bin/python DecaAlanine/pcca_structures.py --refresh
 ```
   
   
