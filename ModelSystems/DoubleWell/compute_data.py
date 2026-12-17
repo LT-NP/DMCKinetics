@@ -241,13 +241,10 @@ def prepare_data(data_dir, refresh=False, convergence_init="uniform"):
     data_dir.mkdir(parents=True, exist_ok=True)
     dmc_config = {**DMC_CONFIG, "init_domain": CONVERGENCE_INIT_DOMAINS[convergence_init]}
     metadata = {
-        "source_notebook": "Notebooks/Paper/DoubleWell.ipynb",
         "K": K, "fem_domain": FEM_DOMAIN, "fem_n_elements": FEM_N_ELEMENTS,
         "numpy_version": np.__version__, "scipy_version": sp.__version__,
         "generator": "-grad(V).grad + (1/beta)*Laplacian",
         "gedmd_whitening": "PyMolkin weighted-feature SVD with relative singular-value cutoff tol",
-        "gedmd_api": "pre-batching gedmd_rev via _gedmd_matrices and whitening_transform_svd",
-        "gedmd_reference_commit": "cecfb882a345543caa2d8a3b0422d0422fca52f1",
         "dmc_reweighting": "exp(-beta*V/2)",
         "spectrum_config": SPECTRUM_CONFIG, "dmc_config": dmc_config,
         "convergence_initialization": convergence_init,

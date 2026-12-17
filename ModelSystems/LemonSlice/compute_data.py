@@ -318,7 +318,6 @@ def prepare_data(data_dir, refresh=False):
 
     data_dir.mkdir(parents=True, exist_ok=True)
     metadata = {
-        "source_notebook": "Notebooks/LemonSlice/Eigenvalues&DMC.ipynb",
         "fem_domain": FEM_DOMAIN, "fem_mesh_width": FEM_MESH_WIDTH,
         "fem_n_modes": FEM_N_MODES,
         "fem_tolerances": {"zero": FEM_ZERO_TOL, "positive": FEM_POSITIVE_RATE_TOL,
@@ -326,7 +325,6 @@ def prepare_data(data_dir, refresh=False):
         "numpy_version": np.__version__, "scipy_version": sp.__version__,
         "generator": "-grad(F).grad + (1/beta)*Laplacian",
         "gedmd_whitening": "PyMolkin Gram eigenvalue whitening with threshold tol**2",
-        "gedmd_api": "gedmd(reversible=True)",
         "dmc_reweighting": "exp(-beta*(F-min(F))/2)",
         "dmc_config": DMC_CONFIG, "spectrum_beta": SPECTRUM_BETA, "spectrum_tau": SPECTRUM_TAU,
     }

@@ -53,7 +53,6 @@ def prepare_potentials(refresh=False):
         "metadata": np.array(
             json.dumps(
                 {
-                    "source_notebook": "Notebooks/Paper/ModelSystems.ipynb",
                     "K": K,
                     "betas": BETAS,
                     "domain": DOMAIN,

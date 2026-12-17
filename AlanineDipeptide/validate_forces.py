@@ -4,9 +4,8 @@ Every check compares the forces with something they must satisfy and that does
 not depend on how they were computed:
 
 1. Control: the original estimator recomputed here equals the saved
-   ``AlanineDipeptide/data/original`` forces, and the dihedrals agree. This is a
-   comparison with the earlier KVN pipeline and is skipped when that folder is
-   absent.
+   ``AlanineDipeptide/data/original`` forces, and the dihedrals agree. It is
+   skipped when that folder is absent.
 2. The MD really constrains every X-H bond (bond lengths do not fluctuate).
 3. Zero-mean identity. f estimates d ln p / dz, and on a periodic angle
    E[d ln p / dz] = integral dp/dz = 0, so the trajectory average must vanish.

@@ -39,7 +39,6 @@ def prepare_potentials(refresh=False):
         "x": x, "y": x, "classical": classical, "quantum": quantum,
         "betas": np.array(BETAS),
         "metadata": np.array(json.dumps({
-            "source_notebook": "Notebooks/Paper/ModelSystems.ipynb",
             "betas": BETAS, "domain": DOMAIN, "grid_size": GRID_SIZE,
             "quantum_convention": "beta/4 * gradient_squared - laplacian/2",
         })),
