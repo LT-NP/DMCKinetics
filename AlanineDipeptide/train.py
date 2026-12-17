@@ -4,7 +4,7 @@ Same network, loss, sampler and optimizer as the original
 (``AlanineDipeptide.force_matching.training`` with
 ``AlanineDipeptide.compute_data.FORCE_MATCHING_CONFIG``). Only the settings in
 ``OVERRIDES`` differ; they were chosen with the short pilots in
-``pilot_training.py`` (results in the README):
+``pilot_training.py``:
 
 - No curvature penalties (``max_laplacian_penalty = max_hessian_penalty = 0``).
   With the original caps the calibrated weights sit at the caps (1e-3, 1e-4),

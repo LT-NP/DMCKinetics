@@ -5,7 +5,7 @@
 Every statistic of ``observables.py`` is computed for each of the eight 500 ns
 runs. The target is the mean over the runs, the uncertainty the run-to-run
 standard error (the runs start from the same structure but are statistically
-consistent, see the README). A small floor keeps near-zero statistics from
+consistent). A small floor keeps near-zero statistics from
 getting a vanishing error.
 """
 
