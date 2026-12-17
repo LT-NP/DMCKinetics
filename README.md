@@ -22,7 +22,7 @@ The data is on Zenodo: https://doi.org/10.5281/zenodo.25295801.
 There are two ways to reproduce the figures:
 
 - **Figures from saved results**: download only `SavedResults.zip`. It contains every computed result the plotting commands read, so all figures are regenerated without expensive computation.
-- **Recompute everything**: download only the raw simulation data, `AlanineDipeptide_md.zip`, `AlanineDipeptideMetadynamics_raw.zip` and `DecaAlanine_raw.zip`, and run the full pipelines below. Do not unzip `SavedResults.zip` in this case, or its results are reused instead of recomputed.
+- **Recompute everything**: download only the raw simulation data, `AlanineDipeptide_md.zip`, `AlanineDipeptideMetadynamics_raw.zip` and `DecaAlanine_raw.zip`, and run the full pipelines below. Do not unzip `SavedResults.zip` in this case, or its results are reused instead of recomputed. **note**: recomputing the Alanine and Deca alanine examples will take a few hours with a GPU.
 
 
 Download the zips into the `DMCKinetics` folder and unzip them there; each zip puts its files in the right subfolder.
