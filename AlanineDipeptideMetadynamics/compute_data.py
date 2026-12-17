@@ -1,4 +1,4 @@
-"""Compute local metadynamics figure inputs; no KVN installation is used."""
+"""Compute the metadynamics figure inputs."""
 
 import argparse
 import json

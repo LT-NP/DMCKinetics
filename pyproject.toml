@@ -2,6 +2,7 @@
 name = "dmckinetics"
 version = "0.1.0"
 description = "DoubleWell and LemonSlice computations and figures for the paper"
+readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "matplotlib==3.10.9",

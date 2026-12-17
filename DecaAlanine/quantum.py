@@ -2,9 +2,8 @@
 
 For the free energy U and tensor a, ``H = -div(a grad) + V_q`` with
 ``V_q = 1/4 grad U . a grad U - 1/2 div(a grad U)``. The trial amplitude
-``exp(-U/2)`` is its exact ground state, so the walkers sample ``exp(-U)``
-without weights. The local energy is still computed rather than set to zero;
-its potential and kinetic terms share Hutchinson probes.
+``exp(-U/2)`` is its exact ground state. The potential and kinetic terms of
+the local energy share Hutchinson probes.
 """
 
 import numpy as np
