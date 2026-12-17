@@ -162,7 +162,7 @@ and nonequilibrium effects remain possible.
 
 The methods are adapted from KVN's alanine-dipeptide metadynamics modules.
 Shared DMC and PyMolkin are resolved relative to `../src/`; see its README
-for credits. Keep this folder together with PaperCode when moving the project.
+for credits. Keep this folder together with the rest of the repository when moving the project.
 Keep `data/` as well: it contains the local raw inputs and computed results.
 Data, figures, and caches are excluded from Git.
 
@@ -171,7 +171,7 @@ Data, figures, and caches are excluded from Git.
 The figures and constant-control numbers in this paragraph describe the initial
 96-feature/isotropic baseline, retained in the legacy snapshot described below.
 
-The complete pipeline was run in PaperCode's existing `.venv`, and all eight
+The complete pipeline was run in the repository's existing `.venv`, and all eight
 PDF figures were generated. Run the checks with:
 
 ```bash

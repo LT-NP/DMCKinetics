@@ -1,6 +1,6 @@
 # Versions from the working fenicsx environment used for the saved snapshots.
 # Native libraries are resolved by micromamba; this is not an exact lockfile.
-name: paper-code-fem
+name: dmckinetics-fem
 channels:
   - conda-forge
   - nodefaults

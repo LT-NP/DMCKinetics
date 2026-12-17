@@ -1,5 +1,5 @@
 [project]
-name = "paper-code"
+name = "dmckinetics"
 version = "0.1.0"
 description = "DoubleWell and LemonSlice computations and figures for the paper"
 readme = "README.md"

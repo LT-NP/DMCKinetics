@@ -1,4 +1,4 @@
-# PaperCode
+# DMCKinetics
 
 FEM reference spectra, diffusion Monte Carlo sampling, and reweighted gEDMD
 relaxation estimates for double-well, uncoupled LemonSlice, and coupled

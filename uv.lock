@@ -2,14 +2,14 @@ version = 1
 revision = 2
 requires-python = "==3.12.*"
 resolution-markers = [
-    "sys_platform != 'darwin' and extra != 'extra-10-paper-code-alanine' and extra == 'extra-10-paper-code-coupled'",
-    "sys_platform == 'darwin' and extra != 'extra-10-paper-code-alanine' and extra == 'extra-10-paper-code-coupled'",
-    "extra == 'extra-10-paper-code-alanine' and extra != 'extra-10-paper-code-coupled'",
-    "extra != 'extra-10-paper-code-alanine' and extra != 'extra-10-paper-code-coupled'",
+    "sys_platform != 'darwin' and extra != 'extra-11-dmckinetics-alanine' and extra == 'extra-11-dmckinetics-coupled'",
+    "sys_platform == 'darwin' and extra != 'extra-11-dmckinetics-alanine' and extra == 'extra-11-dmckinetics-coupled'",
+    "extra == 'extra-11-dmckinetics-alanine' and extra != 'extra-11-dmckinetics-coupled'",
+    "extra != 'extra-11-dmckinetics-alanine' and extra != 'extra-11-dmckinetics-coupled'",
 ]
 conflicts = [[
-    { package = "paper-code", extra = "alanine" },
-    { package = "paper-code", extra = "coupled" },
+    { package = "dmckinetics", extra = "alanine" },
+    { package = "dmckinetics", extra = "coupled" },
 ]]
 
 [[package]]
@@ -178,7 +178,7 @@ wheels = [
 
 [package.optional-dependencies]
 cuda12 = [
-    { name = "jax-cuda12-plugin", extra = ["with-cuda"], marker = "extra == 'extra-10-paper-code-alanine'" },
+    { name = "jax-cuda12-plugin", extra = ["with-cuda"], marker = "extra == 'extra-11-dmckinetics-alanine'" },
     { name = "jaxlib" },
 ]
 
@@ -604,7 +604,7 @@ wheels = [
 ]
 
 [[package]]
-name = "paper-code"
+name = "dmckinetics"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
@@ -617,13 +617,13 @@ dependencies = [
 
 [package.optional-dependencies]
 alanine = [
-    { name = "jax", extra = ["cuda12"], marker = "(sys_platform == 'linux' and extra == 'extra-10-paper-code-alanine') or (extra == 'extra-10-paper-code-alanine' and extra == 'extra-10-paper-code-coupled')" },
+    { name = "jax", extra = ["cuda12"], marker = "(sys_platform == 'linux' and extra == 'extra-11-dmckinetics-alanine') or (extra == 'extra-11-dmckinetics-alanine' and extra == 'extra-11-dmckinetics-coupled')" },
     { name = "mdtraj" },
     { name = "torch", version = "2.11.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "sys_platform == 'linux'" },
 ]
 coupled = [
-    { name = "torch", version = "2.11.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'extra-10-paper-code-coupled') or (extra == 'extra-10-paper-code-alanine' and extra == 'extra-10-paper-code-coupled')" },
-    { name = "torch", version = "2.11.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-10-paper-code-coupled') or (extra == 'extra-10-paper-code-alanine' and extra == 'extra-10-paper-code-coupled')" },
+    { name = "torch", version = "2.11.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'extra-11-dmckinetics-coupled') or (extra == 'extra-11-dmckinetics-alanine' and extra == 'extra-11-dmckinetics-coupled')" },
+    { name = "torch", version = "2.11.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-11-dmckinetics-coupled') or (extra == 'extra-11-dmckinetics-alanine' and extra == 'extra-11-dmckinetics-coupled')" },
 ]
 
 [package.metadata]
@@ -634,8 +634,8 @@ requires-dist = [
     { name = "numpy", specifier = "==2.4.6" },
     { name = "scikit-learn", specifier = "==1.9.0" },
     { name = "scipy", specifier = "==1.17.1" },
-    { name = "torch", marker = "sys_platform == 'linux' and extra == 'alanine'", specifier = "==2.11.0", index = "https://download.pytorch.org/whl/cu128", conflict = { package = "paper-code", extra = "alanine" } },
-    { name = "torch", marker = "extra == 'coupled'", specifier = "==2.11.0", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "paper-code", extra = "coupled" } },
+    { name = "torch", marker = "sys_platform == 'linux' and extra == 'alanine'", specifier = "==2.11.0", index = "https://download.pytorch.org/whl/cu128", conflict = { package = "dmckinetics", extra = "alanine" } },
+    { name = "torch", marker = "extra == 'coupled'", specifier = "==2.11.0", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "dmckinetics", extra = "coupled" } },
     { name = "tqdm", specifier = "==4.68.2" },
 ]
 provides-extras = ["coupled", "alanine"]
@@ -813,7 +813,7 @@ version = "2.11.0+cu128"
 source = { registry = "https://download.pytorch.org/whl/cu128" }
 dependencies = [
     { name = "cuda-bindings", marker = "sys_platform == 'linux'" },
-    { name = "cuda-toolkit", extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "curand", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra == 'extra-10-paper-code-alanine') or (extra == 'extra-10-paper-code-alanine' and extra == 'extra-10-paper-code-coupled')" },
+    { name = "cuda-toolkit", extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "curand", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra == 'extra-11-dmckinetics-alanine') or (extra == 'extra-11-dmckinetics-alanine' and extra == 'extra-11-dmckinetics-coupled')" },
     { name = "filelock" },
     { name = "fsspec" },
     { name = "jinja2" },
@@ -838,7 +838,7 @@ name = "tqdm"
 version = "4.68.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-10-paper-code-alanine' and extra == 'extra-10-paper-code-coupled')" },
+    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-11-dmckinetics-alanine' and extra == 'extra-11-dmckinetics-coupled')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/85/05/0d5260f1f1ca784f4a4a0def9cbe6affe587f5b4025328d446c3d67765f4/tqdm-4.68.2.tar.gz", hash = "sha256:89c230e8dbc67c7615c142487111222f878c77427ea09549960f62389e258add", size = 171923, upload-time = "2026-06-09T13:26:42.539Z" }
 wheels = [

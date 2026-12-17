@@ -31,7 +31,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT_ENV = "PAPERCODE_RUN_REPORT"  # Set by run_scripts() for its children.
+REPORT_ENV = "DMCKINETICS_RUN_REPORT"  # Set by run_scripts() for its children.
 
 _refresh = set()
 _data = {}  # path -> {"status", "detail", "warnings"}

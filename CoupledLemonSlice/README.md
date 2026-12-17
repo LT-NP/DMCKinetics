@@ -11,7 +11,7 @@ The coarse coordinate is the polar angle `phi = atan2(y, x)`. The default
 coupling is `epsilon=4`. The target inverse temperature is `beta=2`; the
 reweighted model uses samples from `beta=0.5`.
 
-From the PaperCode root, generate the three figures with:
+From the repository root, generate the three figures with:
 
 ```bash
 uv run --locked python CoupledLemonSlice/plot_figures.py
@@ -129,7 +129,7 @@ The reference uses linear finite elements on `[-2.5, 2.5]^2`, mesh width 0.05,
 and eight eigenmodes. FEM residuals, DMC effective sample sizes, model keys,
 and numerical parameters are saved with the results.
 
-All calculations use code and data inside PaperCode, plus installed Python
+All calculations use code and data inside this repository, plus installed Python
 and native packages. Keep `data/` with the project when moving it. Numerical
 snapshots, model checkpoints, and PDFs are excluded from Git.
 
