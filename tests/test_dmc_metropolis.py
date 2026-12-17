@@ -1,7 +1,7 @@
 """Check the Metropolis-adjusted importance-sampled DMC move.
 
-With an exact trial state the local energy is constant, so branching does
-nothing and the walkers must keep psi_T^2. The harmonic-oscillator step is
+With an exact trial state the local energy is constant and the walkers must
+keep psi_T^2. The harmonic-oscillator step is
 large enough that the Euler move visibly broadens the walker density.
 """
 

@@ -18,9 +18,7 @@ Starts: ``train`` (MD frames of runs 0-4, as the original DMC), ``heldout``
 extended starts get 10 degrees of Gaussian noise.
 
 By default every step evaluates the local energy and branches (reweights and
-resamples the walkers), as in standard DMC. With the exact trial wavefunction
-the local energy is zero, so branching changes nothing; ``--no-branching``
-skips it.
+resamples the walkers), as in standard DMC; ``--no-branching`` skips it.
 """
 
 import argparse
@@ -76,9 +74,8 @@ def main():
     parser.add_argument("--snapshot-walkers", type=int, default=20_000)
     parser.add_argument("--snapshot-every", type=int, default=5)
     parser.add_argument("--branching", action=argparse.BooleanOptionalAction, default=True,
-                        help="Evaluate the Hutchinson local energy and branch every step (default). With the "
-                             "exact trial the local energy is zero and branching leaves the walkers unchanged; "
-                             "--no-branching skips it and runs about 30 times faster.")
+                        help="Evaluate the Hutchinson local energy and branch every step (default); "
+                             "--no-branching skips it.")
     parser.add_argument("--weights", default=None, help="State dict replacing the paper network (feasibility tests).")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()

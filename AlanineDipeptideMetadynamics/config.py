@@ -38,7 +38,7 @@ FEM_CONFIG = {
 
 
 def alanine_spectrum_config_signature() -> str:
-    """Serialize every setting that must match across spectrum notebooks."""
+    """Serialize every setting that must match across spectrum calculations."""
     return json.dumps(
         {
             "temperature_k": TEMPERATURE_K,

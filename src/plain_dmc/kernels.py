@@ -6,9 +6,8 @@ Euler-Maruyama step, evaluates the periodic cubic B-spline fields at the new
 point and returns the branching weight. A second kernel turns the cumulative
 weights into systematic-resampling parent indices without a binary search.
 
-The arithmetic is the same as in the earlier PyTorch step (float32 fields, the
-same spline coefficients and the same Cholesky factor of the symmetrised tensor),
-but only the six channels the move needs are evaluated: a00, (a01 + a10) / 2,
+The fields are float32 and use the Cholesky factor of the symmetrised tensor.
+Only the six channels the move needs are evaluated: a00, (a01 + a10) / 2,
 a11, the two divergence components and V_q.
 
 Walker state is stored as an (8, M) float32 array:

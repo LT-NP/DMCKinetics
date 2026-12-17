@@ -6,10 +6,9 @@
    and one step of the sampler, from the same walkers and generator seed, give
    the same walkers, Euler and Metropolis, constant and state-dependent.
    (After the first step the original also draws a resampling offset, so the
-   random streams separate; with equal weights the resampling is the identity.)
+   random streams separate.)
 3. With the local energy evaluated (``local_energy=original_local_energy(...)``)
-   the sampler branches every step; because E_L is zero the resampling is the
-   identity and it reproduces the default (analytic, no branching) walkers over
+   the sampler branches every step and agrees with ``branching=False`` over
    50 steps up to float32 rounding (GPU kernels on gathered copies).
 """
 

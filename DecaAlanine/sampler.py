@@ -1,12 +1,7 @@
-"""Exact-trial DMC of the deca-alanine model, without the redundant local energy.
+"""Exact-trial DMC of the deca-alanine model.
 
-The original pipeline runs importance-sampled DMC with the trial ``psi_T = exp(-U/2)``,
-which is the exact ground state of ``H = -div(a grad) + V_q[U]``. Its local
-energy ``(H psi_T)/psi_T`` is therefore identically zero: the original code
-computes it with Hutchinson probes shared with ``V_q`` and gets exactly 0.0 in
-float32 (checked in ``checks.py``). All branching weights are then equal, and
-systematic resampling with equal weights returns every walker unchanged. The
-walkers are independent drift-diffusion chains with
+Importance-sampled DMC with the trial ``psi_T = exp(-U/2)``, the ground state
+of ``H = -div(a grad) + V_q[U]``. The walkers move by
 
     z' = z + dt [div a(z) - a(z) grad U(z)] + sqrt(2 dt) chol(a(z)) xi,
 
@@ -14,13 +9,11 @@ which is the move ``../src/torch_dmc.py`` makes. This module makes the same
 move (and, optionally, the same Metropolis-Hastings test for ``psi_T^2``).
 By default it branches every step, as standard DMC does: it evaluates the
 local energy (``local_energy=``, or by default ``original_local_energy(...)``,
-the original Hutchinson estimate), reweights the walkers by
+the Hutchinson estimate), reweights the walkers by
 ``exp(-dt_eff (E_L + E_L') / 2)`` and resamples them systematically, as in
-``torch_dmc``. ``branching=False`` uses the analytic local energy, zero, and
-skips branching, which saves about 30 times the cost of the move. Resampling
-draws from its own generator, so when E_L is zero the two modes give identical
-walkers. ``metropolis=False`` is
-the plain Euler move used by the earlier long runs.
+``torch_dmc``. Resampling draws from its own generator. ``branching=False``
+skips the local energy and the resampling. ``metropolis=False`` is the plain
+Euler move.
 
 ``a(z)`` is ``a0`` (constant) or ``s(z) a0`` with the scalar ``s`` of
 ``DecaAlanine.diffusion``.
@@ -60,8 +53,6 @@ class ExactTrialSampler:
             self.s0 = None
         self.accepted = 0.0
         self.proposed = 0
-        # branching: evaluate the local energy (default: the original Hutchinson
-        # estimate) and branch every step. Otherwise: analytic zero, no branching.
         if branching and local_energy is None:
             local_energy = original_local_energy(energy_model, a0, state_coefficients=state_coefficients,
                                                  seed=int(seed) + 1, device=device)
@@ -104,9 +95,6 @@ class ExactTrialSampler:
         current = self._evaluate_local_energy()
         time_step = self.dt * (self.acceptance if self.metropolis and self.proposed else 1.0)
         exponent = (-0.5 * time_step * (current + self.previous_local_energy)).clamp(-20.0, 20.0)
-        # float64: in float32 the cumulative sum of n equal weights drifts by about
-        # n * 1e-7, and equal-weight resampling then replaces ~0.05% of 10,000
-        # walkers per step (it does so in torch_dmc) instead of none.
         probability = torch.softmax(exponent.double(), dim=0)
         self.ess_min = min(self.ess_min, float(1.0 / probability.square().sum()))
         n = len(probability)

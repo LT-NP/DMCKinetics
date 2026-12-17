@@ -207,7 +207,6 @@ def plot_eigenvalues_only(data, directory):
     """Single panel with the eigenvalues only (v3), in the two-row version's style."""
     modes = np.arange(1, len(data["fem_rates"]))
     fig, ax = plt.subplots(figsize=(10.8, 6.8), layout="constrained")
-    # Legend labels of the first version.
     labels = (
         "2D FEM reference", "Low-temperature samples",
         "High-temperature, state-dependent diffusion", "High-temperature, constant diffusion",

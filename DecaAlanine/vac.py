@@ -1,7 +1,7 @@
 """Time-lagged (VAC / reversible EDMD) rates from walker trajectories.
 
-The exact-trial walkers never branch, so each one is a trajectory of the
-drift-diffusion process whose generator gEDMD estimates. For a basis f and a
+Each walker trajectory follows the drift-diffusion process whose generator
+gEDMD estimates. For a basis f and a
 lag tau, the reversible estimator solves ``C(tau) v = mu C(0) v`` with
 
     C(0)   = E[f(z_t) f(z_t)^T]     (averaged over both ends of each pair),

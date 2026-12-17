@@ -417,8 +417,8 @@ def plot_free_energy_diffusion(results, path, large_bottom=False, horizontal_top
         (axes_tensor, BOTTOM_ROW_AXIS_LABEL_SIZE, BOTTOM_ROW_TICK_LABEL_SIZE),
     ):
         for ax in axes:
-            # Rasterize the contours (zorder 1-2) so they look as in the notebook;
-            # PDF viewers draw thin vector lines and band seams much stronger.
+            # Rasterize the contours (zorder 1-2): PDF viewers draw thin vector
+            # lines and band seams much stronger.
             ax.set_rasterization_zorder(2.1)
             style_angle_axis(ax)
             ax.set_xlabel(r"$\phi$", fontsize=label_size)

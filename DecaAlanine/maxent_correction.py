@@ -112,7 +112,7 @@ def main():
     parser.add_argument("--seed", type=int, default=71)
     parser.add_argument("--branching", action=argparse.BooleanOptionalAction, default=True,
                         help="Evaluate the local energy and branch every step (default); "
-                             "--no-branching skips it (about 30 times faster, identical walkers).")
+                             "--no-branching skips it.")
     args = parser.parse_args()
 
     device = torch.device("cuda")

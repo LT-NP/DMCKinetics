@@ -213,7 +213,7 @@ def estimate_periodic_gedmd_spectrum(
     Set ``constant_index`` to protect a known nonzero constant function from
     mass truncation. Other features are centered in the weighted measure;
     the positive spectrum is solved on that subspace and the exact constant
-    eigenpair is retained separately. The default preserves the legacy solve.
+    eigenpair is retained separately.
     """
     z = wrap_periodic_angles(samples)
     weight = np.asarray(weights, dtype=float).reshape(-1)
