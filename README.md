@@ -1,10 +1,10 @@
 # DMCKinetics
 
-Code and analysis for **Kinetic Analysis of Classical Molecular Dynamics using Quantum Monte Carlo**
+Code for **Kinetic Analysis of Classical Molecular Dynamics using Quantum Monte Carlo**
 
 Luís Tadeu Nascimento Pires, Stefan Klus, and Feliks Nüske
 
-[Data on Zenodo](https://doi.org/10.5281/zenodo.25295801) · [Code on GitHub](https://github.com/LT-NP/DMCKinetics)
+[Data on Zenodo](https://doi.org/10.5281/zenodo.25295801)
 
 ## How to reproduce the figures
 
