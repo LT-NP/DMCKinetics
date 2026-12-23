@@ -257,7 +257,7 @@ def plot_quantum_potentials(results, path, masked=True):
     surfaces = sampled if masked else [v - np.min(v[support]) for v in raw]
     line_levels = np.arange(COLORBAR_TICK_STEP, levels[-1], COLORBAR_TICK_STEP)
     extend = colorbar_extend(levels, *surfaces)
-    titles = (r"$V_q^{( \mathbf{a}_0)}$", r"$V_q^{( \mathbf{a}(z))}$")
+    titles = (r"$V_{\mathrm{cg}}^{( \mathbf{a}_0)}$", r"$V_{\mathrm{cg}}^{( \mathbf{a}(z))}$")
 
     with plt.rc_context(
         {
